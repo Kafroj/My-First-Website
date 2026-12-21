@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free, private money helper. Track what comes in and goes out, plan for bills, and save. No account needed.">
+  <meta name="theme-color" content="#1f6f5c">
+  <title>Money Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div>
+      <h1>Money Helper</h1>
+      <p class="tag">Free and private. Your info stays on this device.</p>
+    </div>
+    <a class="help-link" href="#help">Help</a>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="home" class="view" aria-labelledby="home-h">
+      <h2 id="home-h" class="sr-only">Home</h2>
+
+      <div class="card welcome" id="welcome" hidden>
+        <h3>Welcome! Start in 3 steps</h3>
+        <ol>
+          <li><a href="#add">Add the money you have coming in</a> (paycheck, benefits, side work).</li>
+          <li><a href="#bills">Add your monthly bills</a> like rent, power, and phone.</li>
+          <li>Set your next payday below to see what you can safely spend each day.</li>
+        </ol>
+      </div>
+
+      <div class="card hero">
+        <p class="label">Safe to spend each day</p>
+        <p class="big" id="safe-amount">$0.00</p>
+        <p class="detail" id="safe-detail"></p>
+        <label class="inline">Next payday
+          <input type="date" id="payday">
+        </label>
+      </div>
+
+      <p class="muted small center" id="month-name"></p>
+      <div class="stats">
+        <div class="stat"><span class="label">Money in</span><strong id="stat-in"></strong></div>
+        <div class="stat"><span class="label">Money out</span><strong id="stat-out"></strong></div>
+        <div class="stat"><span class="label">Left</span><strong id="stat-left"></strong></div>
+      </div>
+
+      <div class="card">
+        <h3>Bills not paid yet</h3>
+        <ul class="list" id="home-bills"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Recent</h3>
+        <ul class="list" id="home-recent"></ul>
+      </div>
+
+      <a class="btn primary block" href="#add">+ Add money in or out</a>
+    </section>
+
+    <!-- ADD -->
+    <section id="add" class="view" aria-labelledby="add-h" hidden>
+      <h2 id="add-h">Add money in or out</h2>
+      <form id="tx-form" class="card" novalidate>
+        <fieldset class="toggle">
+          <legend class="sr-only">Type</legend>
+          <label><input type="radio" name="type" value="out" checked><span>Money out</span></label>
+          <label><input type="radio" name="type" value="in"><span>Money in</span></label>
+        </fieldset>
+        <label>Amount
+          <input id="tx-amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </label>
+        <label>What for?
+          <select id="tx-category" name="category"></select>
+        </label>
+        <label>Date
+          <input type="date" id="tx-date" name="date">
+        </label>
+        <label>Note (optional)
+          <input name="note" maxlength="80" autocomplete="off" placeholder="e.g. groceries">
+        </label>
+        <button class="btn primary block" type="submit">Save</button>
+      </form>
+
+      <div class="card">
+        <h3>This month</h3>
+        <ul class="list" id="tx-list"></ul>
+      </div>
+    </section>
+
+    <!-- BUDGET -->
+    <section id="budget" class="view" aria-labelledby="budget-h" hidden>
+      <h2 id="budget-h">Monthly budget</h2>
+      <p class="muted">Set a spending limit for each type. Leave it blank for no limit.</p>
+      <div class="card summary" id="budget-summary"></div>
+      <div class="card">
+        <ul class="list" id="budget-list"></ul>
+      </div>
+    </section>
+
+    <!-- BILLS -->
+    <section id="bills" class="view" aria-labelledby="bills-h" hidden>
+      <h2 id="bills-h">Bills</h2>
+      <div class="card">
+        <h3>This month</h3>
+        <ul class="list" id="bill-list"></ul>
+      </div>
+      <form id="bill-form" class="card" novalidate>
+        <h3>Add a monthly bill</h3>
+        <label>Name
+          <input name="name" maxlength="40" autocomplete="off" placeholder="e.g. Rent, Electric">
+        </label>
+        <div class="row">
+          <label>Amount
+            <input name="amount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+          </label>
+          <label>Day it's due
+            <input name="dueDay" type="number" inputmode="numeric" min="1" max="31" placeholder="1 to 31">
+          </label>
+        </div>
+        <label>Type
+          <select name="category" id="bill-category"></select>
+        </label>
+        <button class="btn primary block" type="submit">Add bill</button>
+      </form>
+    </section>
+
+    <!-- GOALS -->
+    <section id="goals" class="view" aria-labelledby="goals-h" hidden>
+      <h2 id="goals-h">Savings goals</h2>
+      <p class="muted">Small amounts add up. Even $5 a week is $260 a year.</p>
+      <ul class="list plain" id="goal-list"></ul>
+      <form id="goal-form" class="card" novalidate>
+        <h3>New goal</h3>
+        <label>What are you saving for?
+          <input name="name" maxlength="40" autocomplete="off" placeholder="e.g. Emergency fund">
+        </label>
+        <label>Goal amount
+          <input name="target" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </label>
+        <button class="btn primary block" type="submit">Add goal</button>
+      </form>
+    </section>
+
+    <!-- HELP -->
+    <section id="help" class="view" aria-labelledby="help-h" hidden>
+      <h2 id="help-h">Help and tips</h2>
+
+      <div class="card">
+        <h3>How "safe to spend" works</h3>
+        <p>We take the money you got this month, subtract what you spent and the bills you still need to pay,
+          then split what's left across the days until your next payday.</p>
+      </div>
+
+      <div class="card">
+        <h3>Money tips</h3>
+        <ul class="tips">
+          <li><strong>Cover the basics first:</strong> housing, food, utilities, and getting to work.</li>
+          <li><strong>Build a small cushion.</strong> A few hundred dollars can stop a car repair from becoming a crisis.</li>
+          <li><strong>Call before you miss a bill.</strong> Many landlords, utilities, and phone companies offer payment plans or help programs.</li>
+          <li><strong>Be careful with payday loans, title loans, and rent-to-own.</strong> They often cost far more than they seem.</li>
+          <li><strong>Check for benefits.</strong> You may qualify for help with food, energy bills, health care, or taxes.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Free help (U.S.)</h3>
+        <ul class="tips">
+          <li><strong>Call or text 211</strong>, or visit <a href="https://www.211.org" target="_blank" rel="noopener">211.org</a>, to find local help with rent, food, utilities, and more.</li>
+          <li><a href="https://www.usa.gov/benefits" target="_blank" rel="noopener">USA.gov/benefits</a>: find government benefits you may qualify for.</li>
+          <li><a href="https://www.consumerfinance.gov" target="_blank" rel="noopener">ConsumerFinance.gov</a>: free tools and help with debt, credit, and scams.</li>
+          <li><strong>Free tax help:</strong> search for "VITA free tax prep" to find free tax filing help near you.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Your data</h3>
+        <p class="muted">Everything is saved only in this browser on this device. Nobody else can see it.
+          If you clear your browser data or change phones, it will be gone, so save a backup now and then.</p>
+        <label>Currency
+          <select id="currency">
+            <option value="USD">US dollar ($)</option>
+            <option value="CAD">Canadian dollar ($)</option>
+            <option value="MXN">Mexican peso ($)</option>
+            <option value="GBP">British pound (£)</option>
+            <option value="EUR">Euro (€)</option>
+            <option value="AUD">Australian dollar ($)</option>
+            <option value="INR">Indian rupee (₹)</option>
+            <option value="PHP">Philippine peso (₱)</option>
+            <option value="NGN">Nigerian naira (₦)</option>
+          </select>
+        </label>
+        <div class="btn-row">
+          <button class="btn" type="button" data-action="export">Save backup</button>
+          <label class="btn file-btn">Load backup
+            <input type="file" id="import-file" accept="application/json,.json">
+          </label>
+        </div>
+        <button class="btn danger block" type="button" data-action="clear">Delete all my data</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Main">
+    <a href="#home"><span aria-hidden="true">🏠</span>Home</a>
+    <a href="#add"><span aria-hidden="true">➕</span>Add</a>
+    <a href="#budget"><span aria-hidden="true">📊</span>Budget</a>
+    <a href="#bills"><span aria-hidden="true">📅</span>Bills</a>
+    <a href="#goals"><span aria-hidden="true">🎯</span>Goals</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
